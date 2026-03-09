@@ -140,7 +140,9 @@ li {
 
 .drawingArea {
     flex: 1;
-    width: 100%;
+    overflow: hidden;
+    border-radius: 0px;
+    background: transparent;
 }
 
 .buttons {
