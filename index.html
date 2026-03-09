@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paint App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <div class="container">
+        <section class="tools">
+            <div class="row">
+                <label class="title"><strong>Tools</strong></label>
+                <ul class="options">
+                    <li id="pencil" class="option tool active">
+                        <i class="fa-solid fa-pencil"></i>
+                        <span>Pencil</span>
+                    </li>
+                    <li id="brush" class="option tool">
+                        <i class="fa-solid fa-brush"></i>
+                        <span>Brush</span>
+                    </li>
+                    <li id="eraser" class="option tool">
+                        <i class="fa-solid fa-eraser"></i>
+                        <span>Eraser</span>
+                    </li>
+                    <li id="undo" class="option tool">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Undo</span>
+                    </li>
+                    <li id="redo" class="option tool">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Redo</span>
+                    </li>
+                    <li id="penWidth" class="option tool">
+                        <input type="range" class="pen-range" min="1" max="30" value="2">
+                    </li>
+                </ul>
+            </div>
+
+            <div class="row shapes">
+                <label class="title">
+                    <strong>Shapes</strong>
+                    <input type="checkbox" name="fillcolor" id="fillcolor">
+                    <label for="fillcolor">Fill Shape</label>
+                </label>
+                <ul class="options">
+                    <li id="rectangle" class="option tool active">
+                        <i class="fa-regular fa-square"></i>
+                        <span>Rectangle</span>
+                    </li>
+                    <li id="circle" class="option tool">
+                        <i class="fa-regular fa-circle"></i>
+                        <span>Circle</span>
+                    </li>
+                    <li id="triangle" class="option tool">
+                        <i class="fa-solid fa-play fa-rotate-270"></i>
+                        <span>Triangle</span>
+                    </li>
+                    <li id="square" class="option tool">
+                        <i class="fa-regular fa-square"></i>
+                        <span>Square</span>
+                    </li>
+                    <li id="hexagon" class="option tool">
+                        <i class="fa-solid fa-hexagon"></i>
+                        <span>Hexagon</span>
+                    </li>
+                    <li id="pentagon" class="option tool">
+                        <i class="fa-solid fa-pentagon"></i>
+                        <span>Pentagon</span>
+                    </li>
+                    <li id="line" class="option tool">
+                        <i class="fa-solid fa-grip-lines"></i>
+                        <span>Line</span>
+                    </li>
+                    <li id="arrow" class="option tool">
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                        <span>Arrow</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="row colors">
+                <label for="title">
+                    <strong>Colors</strong>
+                </label>
+                <ul class="options">
+                    <li class="option selected"></li>
+                    <li class="option "></li>
+                    <li class="option"></li>
+                    <li class="option"></li>
+                    <li class="option "></li>
+                    <li>
+                        <input id="colorPicker" type="color" value="#cef604">
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section class="drawingArea">
+            <canvas></canvas>
+        </section>
+        <div class="buttons">
+            <button class="clearCanvas">Clear</button>
+            <button class="saveImg">Save</button>
+        </div>
+
+    </div>
+    <script src="./script.js"></script>
+</body>
+
+</html>
