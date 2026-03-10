@@ -6,6 +6,7 @@ let toolbtn = document.querySelectorAll(".tool")
 let btns = document.querySelector(".buttons")
 let undoBtn = document.querySelector("#undo")
 let redoBtn = document.querySelector("#redo")
+let fillColor = document.querySelector("#fillcolor")
 
 let prevMouseX, prevMouseY, snapshot, isDrawing, selectedTool = "pencil", brushWidth = 10, selectedColor = "#000", backgroundColor = "#fff"
 let history = []
@@ -50,12 +51,13 @@ function start(event) {
     event.preventDefault();
     if (selectedTool != "undo" && selectedTool != "redo") {
         isDrawing = true
-        let x = event.clientX - rect.left;
-        let y = event.clientY - rect.top;
-        context.beginPath();
-        context.lineTo(x, y)
-    }
+        prevMouseX = event.clientX - rect.left;
+        prevMouseY = event.clientY - rect.top;
 
+        snapshot = context.getImageData(0, 0, canvas.width, canvas.height);
+        context.beginPath();
+        context.moveTo(prevMouseX, prevMouseY)
+    }
 
 }
 
@@ -68,6 +70,8 @@ function draw(event) {
     let y = event.clientY - rect.top;
 
     context.lineWidth = brushWidth
+    context.strokeStyle = selectedColor;
+    context.fillStyle = selectedColor;
     context.lineCap = "round"
     context.lineJoin = "round"
     context.shadowBlur = 0
@@ -83,7 +87,7 @@ function draw(event) {
         drawRect(event)
     }
     else if (selectedTool === "circle") {
-        drawCircle(e)
+        drawCircle(event)
     }
     else if (selectedTool === "triangle") {
         drawTriangle(e)
@@ -131,7 +135,34 @@ function drawBrush() {
 }
 
 function drawRect(event) {
+    let x = event.clientX - rect.left
+    let y = event.clientY - rect.top
 
+    context.putImageData(snapshot, 0, 0);
+    context.beginPath();
+    if (!fillColor.checked) {
+        return context.strokeRect(prevMouseX, prevMouseY, x - prevMouseX, y - prevMouseY)
+    }
+    else {
+        return context.fillRect(prevMouseX, prevMouseY, x - prevMouseX, y - prevMouseY)
+    }
+}
+
+function drawCircle(event) {
+    let x = event.clientX - rect.left
+    let y = event.clientY - rect.top
+
+    context.putImageData(snapshot, 0, 0);
+    let radius = Math.sqrt(
+        Math.pow(x - prevMouseX, 2) + Math.pow(y - prevMouseY, 2)
+    );
+
+    context.beginPath();
+    context.arc(prevMouseX, prevMouseY, radius, 0, Math.PI * 2);
+    if (fillColor.checked) {
+        context.fill();
+    }
+    return context
 }
 
 
