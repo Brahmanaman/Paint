@@ -80,6 +80,10 @@ li {
     width: 100px;
 }
 
+.option:is(:hover, .active) :where(span, label){
+    color: #4a98f7;
+}
+
 .tools .shapes .options {
     grid-template-columns: repeat(4, 1fr);
 }
