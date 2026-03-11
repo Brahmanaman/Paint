@@ -90,22 +90,22 @@ function draw(event) {
         drawCircle(event)
     }
     else if (selectedTool === "triangle") {
-        drawTriangle(e)
+        drawTriangle(event)
     }
     else if (selectedTool === "square") {
-        drawSquare(e)
+        drawSquare(event)
     }
     else if (selectedTool === "hexagon") {
         drawHexagon()
     }
     else if (selectedTool === "pentagon") {
-        drawPentagon(e)
+        drawPentagon(event)
     }
     else if (selectedTool === "line") {
-        drawLine(e)
+        drawLine(event)
     }
     else if (selectedTool === "arrow") {
-        drawArrow(e)
+        drawArrow(event)
     }
 
     if (selectedTool === "eraser") {
