@@ -38,8 +38,9 @@
                         <i class="fa-solid fa-rotate-right"></i>
                         <span>Redo</span>
                     </li>
-                    <li id="penWidth" class="option tool">
-                        <input type="range" class="pen-range" min="1" max="30" value="2">
+                    <li id="penWidth" class="option">
+                        <input type="range" class="pen-range" min="1" max="30" value="2"
+                            oninput="brushWidth = this.value">
                     </li>
                 </ul>
             </div>
@@ -91,13 +92,13 @@
                     <strong>Colors</strong>
                 </label>
                 <ul class="options">
-                    <li class="option selected"></li>
-                    <li class="option "></li>
-                    <li class="option"></li>
-                    <li class="option"></li>
-                    <li class="option "></li>
+                    <li onclick="change_color(this)" class="option selected"></li>
+                    <li onclick="change_color(this)" class="option "></li>
+                    <li onclick="change_color(this)" class="option"></li>
+                    <li onclick="change_color(this)" class="option"></li>
+                    <li onclick="change_color(this)" class="option "></li>
                     <li>
-                        <input id="colorPicker" type="color" value="#cef604">
+                        <input id="colorPicker" type="color" value="#cef604" onchange="selectedColor = this.value">
                     </li>
                 </ul>
             </div>
@@ -106,8 +107,8 @@
             <canvas id="canvas"></canvas>
         </section>
         <div class="buttons">
-            <button class="clearCanvas">Clear</button>
-            <button class="saveImg">Save</button>
+            <button onclick="clearCanvas()" class="clearCanvas">Clear</button>
+            <button onclick="save()" class="saveImg">Save</button>
         </div>
 
     </div>

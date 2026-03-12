@@ -95,11 +95,11 @@ function draw(event) {
     else if (selectedTool === "square") {
         drawSquare(event)
     }
-    else if (selectedTool === "hexagon") {
-        drawHexagon()
-    }
     else if (selectedTool === "pentagon") {
         drawPentagon(event)
+    }
+    else if (selectedTool === "hexagon") {
+        drawHexagon(event)
     }
     else if (selectedTool === "line") {
         drawLine(event)
@@ -165,6 +165,133 @@ function drawCircle(event) {
     return context
 }
 
+function drawTriangle(event) {
+    let x = event.clientX - rect.left
+    let y = event.clientY - rect.top
+    context.putImageData(snapshot, 0, 0);
+    context.beginPath();
+    context.moveTo(prevMouseX, prevMouseY)
+    context.lineTo(x, y);
+    context.lineTo(prevMouseX * 2 - x, y)
+    context.closePath()
+    if (fillColor.checked) {
+        context.fill()
+    }
+    return context
+}
+
+function drawSquare(event) {
+    let x = event.clientX - rect.left
+    let y = event.clientY - rect.top;
+    context.putImageData(snapshot, 0, 0);
+    let dx = x - prevMouseX
+    let dy = y - prevMouseY
+    let side = Math.min(Math.abs(dx), Math.abs(dy))
+    context.beginPath()
+    context.rect(prevMouseX, prevMouseY,
+        dx < 0 ? -side : side,
+        dy < 0 ? -side : side)
+    if (fillColor.checked) {
+        context.fill()
+    }
+    return context
+}
+
+function drawPentagon(event) {
+    let x = event.clientX - rect.left
+    let y = event.clientY - rect.top;
+    context.putImageData(snapshot, 0, 0);
+    let dx = x - prevMouseX
+    let dy = y - prevMouseY
+    let radius = Math.min(Math.abs(dx), Math.abs(dy))
+    context.beginPath()
+    for (let i = 0; i < 5; i++) {
+        const theta = ((2 * Math.PI) / 5) * i - Math.PI / 2
+        const newX = prevMouseX + radius * (Math.cos(theta))
+        const newY = prevMouseY + radius * (Math.sin(theta))
+        if (i == 0) {
+            context.moveTo(newX, newY)
+        }
+        else {
+            context.lineTo(newX, newY)
+        }
+    }
+    context.closePath();
+    if (fillColor.checked) {
+        context.fill()
+    }
+    return context
+}
+
+function drawHexagon(event) {
+    let x = event.clientX - rect.left
+    let y = event.clientY - rect.top;
+    context.putImageData(snapshot, 0, 0);
+    let dx = x - prevMouseX
+    let dy = y - prevMouseY
+    let radius = Math.min(Math.abs(dx), Math.abs(dy))
+    context.beginPath()
+    for (let i = 0; i < 6; i++) {
+        const theta = ((2 * Math.PI) / 6) * i - Math.PI / 2
+        const newX = prevMouseX + radius * (Math.cos(theta))
+        const newY = prevMouseY + radius * (Math.sin(theta))
+        if (i == 0) {
+            context.moveTo(newX, newY)
+        }
+        else {
+            context.lineTo(newX, newY)
+        }
+    }
+    context.closePath();
+    if (fillColor.checked) {
+        context.fill()
+    }
+    return context
+}
+
+function drawLine(event) {
+    let x = event.clientX - rect.left
+    let y = event.clientY - rect.top
+    context.putImageData(snapshot, 0, 0);
+    context.beginPath()
+    context.moveTo(prevMouseX, prevMouseY)
+    context.lineTo(x, y)
+    return context
+}
+
+function drawArrow(event) {
+
+    let x = event.clientX - rect.left
+    let y = event.clientY - rect.top
+
+    context.putImageData(snapshot, 0, 0)
+
+    let headLength = 20
+
+    let angle = Math.atan2(y - prevMouseY, x - prevMouseX)
+
+    context.beginPath()
+
+    // main line
+    context.moveTo(prevMouseX, prevMouseY)
+    context.lineTo(x, y)
+
+    // arrow head
+    context.lineTo(
+        x - headLength * Math.cos(angle - Math.PI / 6),
+        y - headLength * Math.sin(angle - Math.PI / 6)
+    )
+
+    context.moveTo(x, y)
+
+    context.lineTo(
+        x - headLength * Math.cos(angle + Math.PI / 6),
+        y - headLength * Math.sin(angle + Math.PI / 6)
+    )
+
+    context.stroke()
+}
+
 
 undoBtn.addEventListener("click", function () {
     if (historyIndex <= 0) {
@@ -194,4 +321,20 @@ function clearAll() {
     context.fillRect(0, 0, canvas.width, canvas.height)
 }
 
+function change_color(element) {
+    document.querySelector(".colors .options .selected").classList.remove("selected")
+    element.classList.add("selected");
+    selectedColor = getComputedStyle(element).backgroundColor
+}
+
+function clearCanvas() {
+    clearAll();
+}
+
+function save() {
+    const a = document.createElement("a")
+    a.href = canvas.toDataURL();
+    a.download = `${Date.now()}.jpg`
+    a.click();
+}
 
